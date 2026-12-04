@@ -227,6 +227,7 @@
 
 .topbar-stats {
   display: flex;
+  margin-left: auto;
   gap: 20px;
 }
 

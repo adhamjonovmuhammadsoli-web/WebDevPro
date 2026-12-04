@@ -966,6 +966,8 @@ function applyTheme() {
 }
 
 (function init() {
+  // Eski kirish oynasidan brauzerda qolgan email va parollarni o'chirish
+  ['wdp_users', 'wdp_session'].forEach(key => localStorage.removeItem(key));
   applyTheme();
   renderDays();
   renderLessons();
