@@ -949,10 +949,21 @@ function initContact() {
     const msg  = document.getElementById('contact-message').value.trim();
     if (!name) { showNotification('⚠️ Iltimos, ismingizni kiriting.'); return; }
     if (!msg)  { showNotification('⚠️ Iltimos, savolingizni kiriting.'); return; }
-    showNotification('✅ Xabar yuborildi! Tez orada javob beramiz.');
-    document.getElementById('contact-name').value = '';
-    document.getElementById('contact-telegram').value = '';
-    document.getElementById('contact-message').value = '';
+    const tg = document.getElementById('contact-telegram').value.trim();
+
+    // Xabar tayyor matn bo'lib Telegramda ochiladi, uni foydalanuvchining o'zi yuboradi
+    const text = [
+      'Salom! WebDevPro saytidan yozyapman.',
+      `Ism: ${name}`,
+      tg && `Telegram: ${tg}`,
+      `Savol: ${msg}`
+    ].filter(Boolean).join('\n');
+    const url = `https://t.me/Adkhamjono_v?text=${encodeURIComponent(text)}`;
+
+    showNotification("📨 Telegram ochilmoqda. Xabarni o'sha yerda yuboring.");
+    const tab = window.open(url, '_blank');
+    if (tab) tab.opener = null;
+    else window.location.href = url; // yangi oyna bloklangan bo'lsa
   });
 }
 
